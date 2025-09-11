@@ -66,9 +66,10 @@ export interface ReviewResponse {
 
 export type VehicleType = "CAR" | "MOTORBIKE" | "BUS" | "TRUCK" | "BICYCLE";
 export type VehicleStatus = "AVAILABLE" | "RENTED" | "MAINTENANCE";
-export type BrandEnums = "HONDA" | "YAMAHA" | "TOYOTA" | "BMW"; // sửa theo enum backend
+export type BrandEnums =  "TOYOTA"|"HONDA"| "FORD"|"HYUNDAI"|"KIA"|"BMW"|"MERCEDES"|"AUDI"|"YAMAHA"|"SUZUKI"|"VESPA"|"PIAGGIO"|"DUCATI"|"TRIUMPH"; // sửa theo enum backend
 
 export interface VehicleResponse {
+  id:string;
   imageUrl: string[];
   types: VehicleType;
   name: string;

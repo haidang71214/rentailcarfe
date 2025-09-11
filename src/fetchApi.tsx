@@ -17,44 +17,6 @@ axiosInstance.interceptors.request.use(
    },
    (error) => Promise.reject(error)
 );
-// acesstoken / resetToken / 7d
-// tạm thời chưa dùng cái này
-// const extendToken = async () => {
-//    try {
-//       const { data } = await axiosInstance.post(
-//          `/auth/extend-token`,
-//          {},
-//          { withCredentials: true }
-//       );
-//       return data?.newAccessToken; 
-//    } catch{
-   
-//    }
-// };
-
-// // 
-// axiosInstance.interceptors.response.use(
-//    (response) => response, 
-//    async (error) => {
-//       const originalRequest = error.config;
-//       if (error.response?.status === 401 && !originalRequest._retry) {
-//          originalRequest._retry = true;
-//          try {
-//             const newAccessToken = await extendToken();
-//             if (newAccessToken) {
-//                localStorage.setItem(LOGIN_USER, newAccessToken); 
-//                originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
-//                return axiosInstance(originalRequest); 
-//             }
-//          } catch (err) {
-//             console.log("Token renewal failed:", err);
-//          }
-//       }
-
-//       return Promise.reject(error); // Reject other errors
-//    }
-// );
-
 // Fetch generic data from the API
 export const fetchFromAPI = async (url:string) => {
    try {
@@ -66,14 +28,22 @@ export const fetchFromAPI = async (url:string) => {
    }
 };
 export const fetchLoginApi = async (formData: LoginInterface) => {
-   try {
-      const { data } = await axiosInstance.post("/auth/login", formData); // Sử dụng axiosInstance
-      return data;
-   } catch (error) {
-      console.error("Error in fetchLoginApi:", error);
-      throw error;
-   }
+  try {
+    console.log(formData);
+
+    const { data } = await axiosInstance.post("/auth/login", formData, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      withCredentials: true, // vì backend có allowCredentials(true)
+    });
+    return data;
+  } catch (error) {
+    console.error("Error in fetchLoginApi:", error);
+    throw error;
+  }
 };
+
 
 export const getUserDetail = async () => {
    try {
@@ -180,9 +150,16 @@ export const fetchListCar = async() =>{
    try {
       // /vehicle/OwnerVehicle
       const response = axiosInstance.get(`/vehicle/OwnerVehicle`);
-      console.log("aaaaaaaaaaaaaa",response);
       
       return response
+   } catch (error) {
+      throw error;
+   }
+}
+export const getDetailVehicle = (id:string) => {
+   try {
+      const response = axiosInstance.get(`/vehicle/${id}`)
+      return response;
    } catch (error) {
       throw error;
    }

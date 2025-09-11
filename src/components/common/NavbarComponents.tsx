@@ -8,7 +8,6 @@ import { useModal } from "./ModalProvider";
 import LoginForm from "./LoginForm";
 import { useAuth } from "./Context/AuthContext";
 import ChangeOwnerForm from "./ChangeOwnerForm";
-import CreateNewCars from "./CreateNewCars";
 
 export default function NavbarComponents() {
   const { openModal } = useModal();
@@ -25,11 +24,7 @@ export default function NavbarComponents() {
       content: <ChangeOwnerForm/>
     })
   }
-  const handleOpenToCreateNewCar = () => {
-    openModal({
-      content:<CreateNewCars/>
-    })
-  }
+
  // Định nghĩa type cho menu item
 interface MenuItem {
   key: string;
@@ -48,7 +43,6 @@ const admin_items: MenuItem[] = [
 
 const owner_items: MenuItem[] = [
   { key: "my-cars", label: "Xe của tôi", href: "/owner/mycars" },
-  { key: "add-car", label: "Đăng xe mới", href: "#",onClick:()=>handleOpenToCreateNewCar() },
   { key: "logout", label: "Đăng xuất", href: "#", onClick: () => logout() },
 ];
 

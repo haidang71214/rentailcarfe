@@ -198,7 +198,7 @@ Giá/ ngày:
               type="submit"
               color="primary"
               className="px-4 py-2"
-              style={{ borderRadius: "10px", color: "white", border: "0px" }}
+              style={{padding:10, borderRadius: "10px", color: "black", border: "0px" }}
             >
               Tạo xe
             </Button>

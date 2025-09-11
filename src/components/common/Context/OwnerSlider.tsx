@@ -2,9 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { Car, ClipboardList, PlusCircle } from "lucide-react";
+import { Car, PlusCircle } from "lucide-react";
+import { useModal } from "../ModalProvider";
+import CreateNewCars from "../CreateNewCars";
 
 export default function OwnerNavSlide() {
+   const { openModal } = useModal();
+    const handleOpenToCreateNewCar = () => {
+      openModal({
+        content:<CreateNewCars/>
+      })
+    }
   return (
     <aside
       style={{
@@ -66,62 +74,33 @@ export default function OwnerNavSlide() {
             <span>Quản lý xe</span>
           </Link>
         </div>
-
-        {/* Xe đang cho thuê */}
-        <div style={{ marginBottom: "0.5rem" }}>
-          <Link
-            href="/owner/rented-cars"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.75rem",
-              padding: "0.75rem",
-              borderRadius: "0.5rem",
-              color: "#d1d5db",
-              textDecoration: "none",
-              fontSize: "0.875rem",
-              fontWeight: "500",
-              transition: "background-color 0.2s ease",
-            }}
-            onMouseOver={(e) =>
-              (e.currentTarget.style.backgroundColor = "#374151")
-            }
-            onMouseOut={(e) =>
-              (e.currentTarget.style.backgroundColor = "transparent")
-            }
-          >
-            <ClipboardList size={20} style={{ color: "#9ca3af" }} />
-            <span>Xe đang cho thuê</span>
-          </Link>
-        </div>
-
         {/* Đăng xe */}
-        <div style={{ marginBottom: "0.5rem" }}>
-          <Link
-            href="/owner/add-car"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.75rem",
-              padding: "0.75rem",
-              borderRadius: "0.5rem",
-              color: "#d1d5db",
-              textDecoration: "none",
-              fontSize: "0.875rem",
-              fontWeight: "500",
-              transition: "background-color 0.2s ease",
-            }}
-            onMouseOver={(e) =>
-              (e.currentTarget.style.backgroundColor = "#374151")
-            }
-            onMouseOut={(e) =>
-              (e.currentTarget.style.backgroundColor = "transparent")
-            }
-          >
-            <PlusCircle size={20} style={{ color: "#9ca3af" }} />
-            <span>Đăng xe</span>
-          </Link>
-        </div>
+        <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "0.75rem",
+    padding: "0.75rem",
+    borderRadius: "0.5rem",
+    color: "#d1d5db",
+    textDecoration: "none",
+    fontSize: "0.875rem",
+    fontWeight: "500",
+    transition: "background-color 0.2s ease",
+    cursor: "pointer", // thêm cursor pointer cho trực quan
+  }}
+  onMouseOver={(e) =>
+    (e.currentTarget.style.backgroundColor = "#374151")
+  }
+  onMouseOut={(e) =>
+    (e.currentTarget.style.backgroundColor = "transparent")
+  }
+  onClick={() => handleOpenToCreateNewCar()} // click cả vùng
+>
+  <PlusCircle size={20} style={{ color: "#9ca3af" }} />
+  <span>Đăng xe</span>
+</div>
+
       </div>
     </aside>
   );
